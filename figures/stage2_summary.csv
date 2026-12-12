@@ -1,0 +1,5 @@
+,min_cluster_share,min_cluster_share,chi2_p,chi2_p,C2ST_AUC,C2ST_AUC,TSTR_AUC,TSTR_AUC,DCR_syn,DCR_syn,DCR_test,DCR_test,too_close_pct,too_close_pct
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+model,,,,,,,,,,,,,,
+VAE,0.149,0.005,0.001,0.001,0.987,0.001,0.606,0.003,0.737,0.006,0.933,0.0,0.36,0.121
+WGAN-GP,0.106,0.015,0.0,0.0,0.96,0.011,0.548,0.04,0.979,0.063,0.933,0.0,0.073,0.037
