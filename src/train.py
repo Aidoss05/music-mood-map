@@ -48,8 +48,9 @@ def train(k=4, max_year=None):
     sil = silhouette_score(X[sample], km.labels_[sample])
 
     bundle = dict(scaler=scaler, kmeans=km, names=names, nn=nn, version="1.0.0",
-                  tracks=df[["track_name", "track_artist", "playlist_genre", "track_popularity"]].to_dict("records"),
-                  reference=df[FEATURES].sample(5000, random_state=SEED).reset_index(drop=True))
+                  # тек қарапайым Python типтері: Docker-дегі API pandas/pyarrow типтерін unpickle етпеуі үшін
+                  tracks=[{"track_name": str(n), "track_artist": str(a), "playlist_genre": str(g)}
+                          for n, a, g in zip(df.track_name, df.track_artist, df.playlist_genre)])
     MODEL_PATH.parent.mkdir(exist_ok=True)
     joblib.dump(bundle, MODEL_PATH)
 
