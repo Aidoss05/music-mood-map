@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+mlruns/
+mlflow.db
+models/model.joblib
+data/spotify_songs.csv
